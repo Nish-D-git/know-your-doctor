@@ -129,11 +129,7 @@ export function AdminLogin() {
               type="text"
               required
               autoComplete="username"
-              placeholder={
-                backendMode === 'supabase'
-                  ? 'nish.deshmukh465@gmail.com or username'
-                  : 'Enter username'
-              }
+              placeholder="Enter username or email"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               disabled={loading || !isConfigured || submitting}
