@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#dce6f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bg)"/>
+  <g opacity="0.22" stroke="#0a182b" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800M0 450H800"/>
+    <path d="M100 0V540M200 0V540M300 0V540M400 0V540M500 0V540M600 0V540M700 0V540"/>
+  </g>
+  <rect x="110" y="135" width="580" height="270" rx="44" fill="#ffffff" stroke="#b8cde0" stroke-width="2"/>
+  <g transform="translate(178 212)">
+    <rect x="0" y="18" width="54" height="82" rx="16" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(-7 27 59)"/>
+    <rect x="64" y="6" width="56" height="92" rx="17" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(4 92 52)"/>
+    <rect x="130" y="10" width="60" height="98" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(-5 160 59)"/>
+    <rect x="200" y="16" width="62" height="102" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(6 231 67)"/>
+    <rect x="272" y="6" width="60" height="98" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(-6 302 55)"/>
+    <rect x="342" y="12" width="56" height="92" rx="17" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(7 370 58)"/>
+    <rect x="406" y="22" width="52" height="80" rx="16" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(-5 432 62)"/>
+  </g>
+  <rect x="255" y="66" width="290" height="40" rx="20" fill="#0a182b"/>
+  <text x="400" y="92" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">SAMPLE BEFORE DIAGRAM</text>
+  <text x="400" y="458" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Illustrative Orthodontic Diagram — Not a Patient Photograph</text>
+  <text x="400" y="484" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="12">Upload real patient photos only with documented consent</text>
+</svg>
