@@ -345,7 +345,7 @@ export function AdminSettingsPanel() {
               <Input
                 label="Username"
                 type="text"
-                placeholder="e.g. doctor"
+                placeholder="e.g. admin"
                 value={cloudUsername}
                 onChange={(e) => setCloudUsername(e.target.value)}
                 hint="Lowercase letters, numbers, dots, underscores, or hyphens."

@@ -19,12 +19,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_admins_username_lower
   ON public.admins (lower(username))
   WHERE username IS NOT NULL;
 
--- Assign default username 'doctor' for the primary admin account if not yet set
+-- Assign default username 'admin' for the primary admin account if not yet set
 UPDATE public.admins
-SET username = 'doctor'
+SET username = 'admin'
 WHERE lower(email) = 'nish.deshmukh465@gmail.com'
   AND username IS NULL
-  AND NOT EXISTS (SELECT 1 FROM public.admins WHERE lower(username) = 'doctor');
+  AND NOT EXISTS (SELECT 1 FROM public.admins WHERE lower(username) = 'admin');
 
 -- Exact-match username -> email resolver for Supabase Auth sign-in
 CREATE OR REPLACE FUNCTION public.resolve_admin_login_email(p_identifier text)

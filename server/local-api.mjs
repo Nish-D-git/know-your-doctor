@@ -216,8 +216,8 @@ function createInitialSmileCases() {
 function loadStore() {
   ensureDirs();
   if (!fs.existsSync(STORE_PATH)) {
-    const initialUsername = (process.env.LOCAL_ADMIN_USERNAME || 'doctor').trim();
-    const initialPassword = process.env.LOCAL_ADMIN_PASSWORD || 'pass123';
+    const initialUsername = (process.env.LOCAL_ADMIN_USERNAME || 'admin').trim();
+    const initialPassword = process.env.LOCAL_ADMIN_PASSWORD || 'doctor@123';
     const initialPortfolio = createInitialPortfolio();
     const now = new Date().toISOString();
     const store = {
