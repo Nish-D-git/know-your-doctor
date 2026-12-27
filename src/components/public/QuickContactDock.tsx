@@ -13,6 +13,9 @@ interface QuickContactDockProps {
 /**
  * Appears smoothly once a visitor scrolls past the hero.
  * Gives one-tap Call, WhatsApp, Directions, and Enquiry access on phones & laptops.
+ *
+ * Uses a flex wrapper for horizontal centering so Framer Motion's `y` transform
+ * never overrides Tailwind's `-translate-x-1/2` centering on mobile.
  */
 export function QuickContactDock({
   clinic,
@@ -34,24 +37,31 @@ export function QuickContactDock({
 
   if (!callHref && !waHref && !mapsHref && !showContact) return null;
 
+  function scrollToContact() {
+    const el = document.getElementById('contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="no-print dock-safe-bottom fixed left-1/2 z-40 w-[calc(100%-1.25rem)] max-w-md -translate-x-1/2 sm:bottom-6 sm:w-auto sm:max-w-none"
+        <div
+          className="no-print dock-safe-bottom pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 sm:bottom-6 sm:px-6"
           aria-label="Quick clinic contact actions"
         >
-          <div className="flex items-center justify-between gap-1.5 rounded-full border border-navy-200/80 bg-navy-950/95 p-1.5 text-white shadow-elevated backdrop-blur-md">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto flex w-full max-w-sm items-center justify-between gap-1 rounded-full border border-navy-200/80 bg-navy-950/95 p-1.5 text-white shadow-elevated backdrop-blur-md sm:w-auto sm:max-w-none sm:gap-1.5"
+          >
             {callHref && (
               <a
                 href={callHref}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/10 active:scale-95 sm:flex-none sm:px-4"
+                className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[11px] font-semibold text-white transition hover:bg-white/10 active:scale-95 sm:flex-none sm:px-4 sm:text-xs"
               >
-                <Phone className="h-3.5 w-3.5 text-teal-300" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-teal-300" />
                 <span>Call</span>
               </a>
             )}
@@ -60,9 +70,9 @@ export function QuickContactDock({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-teal-600 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-teal-500 active:scale-95 sm:flex-none sm:px-4"
+                className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-teal-600 px-3 py-2.5 text-[11px] font-semibold text-white transition hover:bg-teal-500 active:scale-95 sm:flex-none sm:px-4 sm:text-xs"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                 <span>WhatsApp</span>
               </a>
             )}
@@ -78,13 +88,14 @@ export function QuickContactDock({
               </a>
             )}
             {showContact && (
-              <a
-                href="#contact"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 py-2.5 text-xs font-semibold text-navy-950 transition hover:bg-teal-50 active:scale-95 sm:flex-none sm:px-4"
+              <button
+                type="button"
+                onClick={scrollToContact}
+                className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2.5 text-[11px] font-semibold text-navy-950 transition hover:bg-teal-50 active:scale-95 sm:flex-none sm:px-4 sm:text-xs"
               >
-                <Calendar className="h-3.5 w-3.5 text-teal-700" />
+                <Calendar className="h-3.5 w-3.5 shrink-0 text-teal-700" />
                 <span>Enquire</span>
-              </a>
+              </button>
             )}
             <button
               type="button"
@@ -94,8 +105,8 @@ export function QuickContactDock({
             >
               <ArrowUp className="h-4 w-4" />
             </button>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );
