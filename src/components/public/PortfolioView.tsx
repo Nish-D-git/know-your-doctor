@@ -45,7 +45,7 @@ export function PortfolioView({
     : smileCases.filter((c) => c.status === 'published' && c.consent_confirmed).length;
 
   return (
-    <div className="min-h-screen bg-surface pb-20 text-navy-900 sm:pb-0">
+    <div className="pb-safe min-h-[100dvh] bg-surface text-navy-900 sm:pb-0">
       <ReadingProgressBar />
       <Navbar
         doctor={snapshot.doctor}

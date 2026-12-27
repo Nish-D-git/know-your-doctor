@@ -253,9 +253,9 @@ export function QrCodeManager({
               </p>
             </div>
           ) : (
-            /* Horizontal Visiting Card Back Preview (approx 3.5 × 2 ratio) */
-            <div className="grid w-full max-w-lg grid-cols-12 items-center gap-5 overflow-hidden rounded-3xl border border-navy-200 bg-navy-950 p-6 text-white shadow-elevated sm:aspect-[1.75/1]">
-              <div className="col-span-7 flex flex-col justify-between">
+            /* Horizontal Visiting Card Back Preview (approx 3.5 × 2 ratio on tablet+, stacked on narrow phones) */
+            <div className="grid w-full max-w-lg grid-cols-1 items-center gap-5 overflow-hidden rounded-3xl border border-navy-200 bg-navy-950 p-6 text-white shadow-elevated sm:aspect-[1.75/1] sm:grid-cols-12">
+              <div className="flex flex-col justify-between sm:col-span-7">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-teal-300">
                     Know Your Doctor
@@ -278,7 +278,7 @@ export function QrCodeManager({
                 </ul>
               </div>
 
-              <div className="col-span-5 flex flex-col items-center">
+              <div className="flex flex-col items-center sm:col-span-5">
                 <div className="w-32 rounded-2xl bg-white p-2 sm:w-36">
                   <img src={pngDataUrl} alt={`Visiting card QR for ${doctorName}`} className="h-full w-full" />
                 </div>

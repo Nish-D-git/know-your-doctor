@@ -85,7 +85,7 @@ export function OrthodontistCvSection({
         >
           {/* CV Header */}
           <div className="grid grid-cols-1 gap-6 bg-navy-900 p-6 text-white sm:p-8 lg:grid-cols-12 lg:items-center">
-            <div className="flex items-center gap-5 lg:col-span-8">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5 lg:col-span-8">
               <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-white/30 bg-[#dfe4e8] sm:h-28 sm:w-24">
                 <img
                   src={portraitSrc}
@@ -134,7 +134,7 @@ export function OrthodontistCvSection({
           </div>
 
           {/* Interactive Tabs (scrollable cleanly on mobile) */}
-          <div className="no-print flex gap-1.5 overflow-x-auto border-b border-navy-100 bg-white px-4 py-3 sm:px-6">
+          <div className="no-print no-scrollbar flex snap-x gap-1.5 overflow-x-auto border-b border-navy-100 bg-white px-4 py-3 sm:px-6">
             {TABS.map(({ id, label, icon: Icon }) => {
               const active = activeTab === id;
               return (

@@ -42,7 +42,7 @@ export function QuickContactDock({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="no-print fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 sm:bottom-6 sm:w-auto sm:max-w-none"
+          className="no-print dock-safe-bottom fixed left-1/2 z-40 w-[calc(100%-1.25rem)] max-w-md -translate-x-1/2 sm:bottom-6 sm:w-auto sm:max-w-none"
           aria-label="Quick clinic contact actions"
         >
           <div className="flex items-center justify-between gap-1.5 rounded-full border border-navy-200/80 bg-navy-950/95 p-1.5 text-white shadow-elevated backdrop-blur-md">

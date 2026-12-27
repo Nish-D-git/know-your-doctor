@@ -53,7 +53,7 @@ export function HeroSection({ doctor, clinic, settings, portraitOverrideUrl }: H
             </p>
 
             {/* Large editorial name sits cleanly beside & visually anchored with the overlapping portrait */}
-            <h1 className="mt-3 font-display text-[clamp(2.5rem,5.4vw,4.85rem)] font-medium leading-[1.03] tracking-[-0.02em] text-navy-950">
+            <h1 className="mt-3 break-words font-display text-[clamp(2rem,6vw,4.85rem)] font-medium leading-[1.05] tracking-[-0.02em] text-navy-950">
               {doctor.full_name}
             </h1>
 
@@ -134,7 +134,7 @@ export function HeroSection({ doctor, clinic, settings, portraitOverrideUrl }: H
             {/* Mobile backdrop panel for balanced framing */}
             <div
               aria-hidden="true"
-              className="absolute -right-4 -top-4 h-[88%] w-[88%] rounded-[2rem] bg-navy-900 lg:hidden"
+              className="absolute -right-2 -top-3 h-[88%] w-[88%] rounded-[2rem] bg-navy-900 sm:-right-4 sm:-top-4 lg:hidden"
             />
 
             {/* Subtle teal accent hairline frame behind the portrait */}

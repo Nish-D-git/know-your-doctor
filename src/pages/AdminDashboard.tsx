@@ -277,7 +277,7 @@ export function AdminDashboard() {
   const hasChanges = unsavedLocal || workspace.metadata.hasUnpublishedChanges;
 
   return (
-    <div className="flex min-h-screen bg-surface">
+    <div className="flex min-h-[100dvh] bg-surface">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
