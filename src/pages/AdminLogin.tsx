@@ -125,11 +125,15 @@ export function AdminLogin() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
             <Input
-              label={backendMode === 'supabase' ? 'Administrator Email' : 'Username'}
-              type={backendMode === 'supabase' ? 'email' : 'text'}
+              label="Username or Email"
+              type="text"
               required
               autoComplete="username"
-              placeholder={backendMode === 'supabase' ? 'doctor@clinic.com' : 'Enter username'}
+              placeholder={
+                backendMode === 'supabase'
+                  ? 'nish.deshmukh465@gmail.com or username'
+                  : 'Enter username'
+              }
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               disabled={loading || !isConfigured || submitting}

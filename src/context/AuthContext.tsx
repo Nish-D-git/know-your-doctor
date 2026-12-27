@@ -25,6 +25,7 @@ interface AuthContextValue {
   signOut: () => Promise<void>;
   refreshAdmin: () => Promise<void>;
   updateEmail: (email: string) => Promise<{ ok: boolean; message?: string; error?: string }>;
+  updateUsername: (username: string) => Promise<{ ok: boolean; error?: string }>;
   updatePassword: (password: string) => Promise<{ ok: boolean; error?: string }>;
   updateLocalCredentials: (params: {
     currentPassword: string;
@@ -51,12 +52,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return null;
     }
 
-    const { data, error } = await supabase
+    // Prefer selecting username too; gracefully fall back if migration 0004 isn't run yet.
+    let { data, error } = await supabase
       .from('admins')
-      .select('id, user_id, email, display_name, role, is_active')
+      .select('id, user_id, email, username, display_name, role, is_active')
       .eq('user_id', activeSession.user.id)
       .eq('is_active', true)
       .maybeSingle();
+
+    if (error && /username/i.test(error.message)) {
+      const fallback = await supabase
+        .from('admins')
+        .select('id, user_id, email, display_name, role, is_active')
+        .eq('user_id', activeSession.user.id)
+        .eq('is_active', true)
+        .maybeSingle();
+      data = fallback.data as typeof data;
+      error = fallback.error;
+    }
 
     if (error || !data) {
       setAdmin(null);
@@ -162,8 +175,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const supabase = getSupabaseClient();
         if (!supabase) return { ok: false, error: 'Authentication client unavailable.' };
 
+        const identifier = usernameOrEmail.trim();
+        let loginEmail = identifier;
+
+        // If user typed a username (no "@"), resolve it to the admin's email server-side.
+        if (!identifier.includes('@')) {
+          const { data: resolved, error: resolveErr } = await supabase.rpc(
+            'resolve_admin_login_email',
+            { p_identifier: identifier }
+          );
+          if (resolveErr) {
+            return {
+              ok: false,
+              error:
+                'Username login is not enabled yet in Supabase. Sign in with your email address or run migration 0004.',
+            };
+          }
+          if (!resolved || typeof resolved !== 'string') {
+            return { ok: false, error: 'Invalid credentials or account temporarily rate-limited.' };
+          }
+          loginEmail = resolved;
+        }
+
         const { data, error } = await supabase.auth.signInWithPassword({
-          email: usernameOrEmail,
+          email: loginEmail,
           password,
         });
         if (error || !data.session) {
@@ -224,6 +259,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const updateUsername = useCallback(
+    async (rawUsername: string) => {
+      const cleaned = rawUsername.trim().toLowerCase();
+      if (!/^[a-z0-9._-]{3,60}$/.test(cleaned)) {
+        return {
+          ok: false,
+          error: 'Username must be 3–60 characters using only letters, numbers, dots, underscores, or hyphens.',
+        };
+      }
+      const supabase = getSupabaseClient();
+      if (!supabase || !admin) return { ok: false, error: 'Not authenticated.' };
+
+      const { error } = await supabase
+        .from('admins')
+        .update({ username: cleaned })
+        .eq('id', admin.id);
+
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+
+      setAdmin((prev) => (prev ? { ...prev, username: cleaned } : prev));
+      return { ok: true };
+    },
+    [admin]
+  );
+
   const updatePassword = useCallback(async (password: string) => {
     const supabase = getSupabaseClient();
     if (!supabase) return { ok: false, error: 'Supabase is not configured.' };
@@ -276,6 +338,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signOut,
         refreshAdmin,
         updateEmail,
+        updateUsername,
         updatePassword,
         updateLocalCredentials,
       }}

@@ -262,6 +262,7 @@ export interface AdminRecord {
   id: string;
   user_id: string;
   email: string;
+  username?: string | null;
   display_name: string;
   role: 'owner' | 'admin';
   is_active: boolean;

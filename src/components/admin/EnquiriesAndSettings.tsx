@@ -152,13 +152,23 @@ export function EnquiriesPanel() {
 }
 
 export function AdminSettingsPanel() {
-  const { backendMode, admin, user, updateEmail, updatePassword, updateLocalCredentials, signOut } =
-    useAuth();
+  const {
+    backendMode,
+    admin,
+    user,
+    updateEmail,
+    updateUsername,
+    updatePassword,
+    updateLocalCredentials,
+    signOut,
+  } = useAuth();
   const { notify } = useToast();
 
-  // Supabase cloud email/password state
+  // Supabase cloud email/username/password state
   const [newEmail, setNewEmail] = useState(user?.email ?? '');
   const [emailSaving, setEmailSaving] = useState(false);
+  const [cloudUsername, setCloudUsername] = useState(admin?.username ?? '');
+  const [usernameSaving, setUsernameSaving] = useState(false);
 
   // Shared password state
   const [currentPassword, setCurrentPassword] = useState('');
@@ -223,6 +233,22 @@ export function AdminSettingsPanel() {
       notify({ tone: 'error', title: 'Email update failed', description: result.error });
     } else {
       notify({ tone: 'success', title: 'Verification sent', description: result.message });
+    }
+  }
+
+  async function handleUsernameSubmit(e: FormEvent) {
+    e.preventDefault();
+    setUsernameSaving(true);
+    const result = await updateUsername(cloudUsername);
+    setUsernameSaving(false);
+    if (!result.ok) {
+      notify({ tone: 'error', title: 'Username update failed', description: result.error });
+    } else {
+      notify({
+        tone: 'success',
+        title: 'Username updated',
+        description: `You can now sign in with "${cloudUsername.trim().toLowerCase()}" or your email.`,
+      });
     }
   }
 
@@ -309,12 +335,25 @@ export function AdminSettingsPanel() {
         <>
           <div className="rounded-3xl border border-navy-100 bg-white p-6 shadow-soft">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
-              <Mail className="h-4 w-4" /> Admin Account Email
+              <Mail className="h-4 w-4" /> Login Email &amp; Username
             </div>
             <p className="mt-2 text-xs text-navy-500">
-              Signed in as <strong>{admin?.display_name}</strong> ({admin?.role}). Changing your login
-              email requires confirmation through Supabase Auth.
+              Signed in as <strong>{admin?.display_name}</strong> ({admin?.role}). Sign in with
+              either your email or your username.
             </p>
+            <form onSubmit={handleUsernameSubmit} className="mt-5 space-y-3 border-b border-navy-100 pb-5">
+              <Input
+                label="Username"
+                type="text"
+                placeholder="e.g. doctor"
+                value={cloudUsername}
+                onChange={(e) => setCloudUsername(e.target.value)}
+                hint="Lowercase letters, numbers, dots, underscores, or hyphens."
+              />
+              <Button type="submit" variant="secondary" size="sm" disabled={usernameSaving}>
+                {usernameSaving ? 'Saving…' : 'Save Username'}
+              </Button>
+            </form>
             <form onSubmit={handleEmailSubmit} className="mt-5 space-y-4">
               <Input
                 label="Login Email"
